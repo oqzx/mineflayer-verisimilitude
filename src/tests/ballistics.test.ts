@@ -5,10 +5,27 @@ import type { MinecraftWorld, MinecraftBlock } from '../types'
 import type { IndexedData } from 'minecraft-data'
 import { Vec3 } from 'vec3'
 
+function makeBlock(
+  type: number,
+  name: string,
+  boundingBox: 'block' | 'empty',
+  shapes: number[][],
+): MinecraftBlock {
+  return {
+    type,
+    name,
+    boundingBox,
+    shapes,
+    position: new Vec3(0, 0, 0),
+    metadata: 0,
+    getProperties: () => ({}),
+  }
+}
+
 function emptyWorld(): MinecraftWorld {
   return {
     getBlock(_pos) {
-      return { type: 0, name: 'air', boundingBox: 'empty', shapes: [] } as MinecraftBlock
+      return makeBlock(0, 'air', 'empty', [])
     },
   }
 }
@@ -23,14 +40,9 @@ function worldWithBlock(bx: number, by: number, bz: number): MinecraftWorld {
   return {
     getBlock(pos: Vec3) {
       if (pos.x === bx && pos.y === by && pos.z === bz) {
-        return {
-          type: 1,
-          name: 'stone',
-          boundingBox: 'block',
-          shapes: [[0, 0, 0, 1, 1, 1]],
-        } as MinecraftBlock
+        return makeBlock(1, 'stone', 'block', [[0, 0, 0, 1, 1, 1]])
       }
-      return { type: 0, name: 'air', boundingBox: 'empty', shapes: [] } as MinecraftBlock
+      return makeBlock(0, 'air', 'empty', [])
     },
   }
 }
@@ -83,7 +95,6 @@ describe('BallisticsEngine', () => {
     it('stops when hitting a solid block', () => {
       const world = worldWithBlock(0, 64, 5)
       const result = engine.generateTrajectory(new Vec3(0, 64, 0), 0, 0, 200, world)
-
       expect(result.positions.length).toBeLessThan(200)
     })
   })
@@ -92,7 +103,6 @@ describe('BallisticsEngine', () => {
     it('detects collision with thin block when approached head-on', () => {
       const world = worldWithBlock(0, 64, 3)
       const resultHit = engine.generateTrajectory(new Vec3(0, 64, 0), 0, 0, 200, world)
-
       const maxZ = Math.max(...resultHit.positions.map((p) => p.z))
       expect(maxZ).toBeLessThan(4)
     })

@@ -23,7 +23,7 @@ export class PlayerPhysics {
   constructor(mcData: IndexedData) {
     this.collision = new CollisionWorld(mcData)
 
-    const minor = parseInt(mcData.version.minecraftVersion?.split('.')[1] ?? '8', 10)
+    const minor = parseInt(mcData.version?.minecraftVersion?.split('.')[1] ?? '8', 10)
     this.negligeableVelocity = minor <= 8 ? 0.005 : 0.003
 
     if (this.collision.features.proportionalLiquidGravity) {
@@ -43,7 +43,7 @@ export class PlayerPhysics {
     const waterBB = fullBB.contract(0.001, velocityDown ? 0.401 : 0.001, 0.001)
     const lavaBB = fullBB.contract(0.1, velocityDown ? 0.4 : 0, 0.1)
 
-    let isInWater = this.collision.isInFluidBB(world, waterBB, this.collision.waterBlockIds)
+    const isInWater = this.collision.isInFluidBB(world, waterBB, this.collision.waterBlockIds)
     if (isInWater) {
       vel = this.collision.applyWaterCurrent(world, waterBB, vel)
     }

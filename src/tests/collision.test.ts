@@ -16,10 +16,27 @@ function mockMcData(extraBlocks: Record<string, number> = {}): IndexedData {
   return { blocksByName } as unknown as IndexedData
 }
 
+function makeBlock(
+  type: number,
+  name: string,
+  boundingBox: 'block' | 'empty',
+  shapes: number[][],
+): MinecraftBlock {
+  return {
+    type,
+    name,
+    boundingBox,
+    shapes,
+    position: new Vec3(0, 0, 0),
+    metadata: 0,
+    getProperties: () => ({}),
+  }
+}
+
 function worldWithType(type: number, name: string): MinecraftWorld {
   return {
     getBlock() {
-      return { type, name, boundingBox: 'block', shapes: [[0, 0, 0, 1, 1, 1]] } as MinecraftBlock
+      return makeBlock(type, name, 'block', [[0, 0, 0, 1, 1, 1]])
     },
   }
 }
@@ -179,23 +196,23 @@ describe('CollisionWorld', () => {
   it('isInWeb returns true for cobweb block', () => {
     const cw = new CollisionWorld(mockMcData({ cobweb: 7 }))
     const world = worldWithType(7, 'cobweb')
-    expect(cw.isInWeb(world, new Vec3f(0.5, 0.5, 0.5))).toBe(true)
+    expect(cw.isInWeb(world, new AABB(0, 0, 0, 1, 1, 1))).toBe(true)
   })
 
   it('isInWeb returns true for legacy "web" block id', () => {
     const cw = new CollisionWorld(mockMcData({ web: 30 }))
     const world = worldWithType(30, 'web')
-    expect(cw.isInWeb(world, new Vec3f(0.5, 0.5, 0.5))).toBe(true)
+    expect(cw.isInWeb(world, new AABB(0, 0, 0, 1, 1, 1))).toBe(true)
   })
 
   it('isInWeb returns false for air', () => {
     const cw = new CollisionWorld(mockMcData({ cobweb: 7 }))
     const world: MinecraftWorld = {
       getBlock() {
-        return { type: 0, name: 'air', boundingBox: 'empty', shapes: [] }
+        return makeBlock(0, 'air', 'empty', [])
       },
     }
-    expect(cw.isInWeb(world, new Vec3f(0.5, 0.5, 0.5))).toBe(false)
+    expect(cw.isInWeb(world, new AABB(0, 0, 0, 1, 1, 1))).toBe(false)
   })
 
   it('getSlipperiness returns 0.989 for blue_ice', () => {
@@ -223,15 +240,15 @@ describe('CollisionWorld', () => {
     expect(cw.isSoulsand(world, new Vec3f(0, 1, 0))).toBe(true)
   })
 
-  it('isOnLadder returns true for twisting_vines', () => {
+  it('isOnClimbable returns true for twisting_vines', () => {
     const cw = new CollisionWorld(mockMcData({ twisting_vines: 11 }))
     const world = worldWithType(11, 'twisting_vines')
-    expect(cw.isOnLadder(world, new Vec3f(0.5, 0.5, 0.5))).toBe(true)
+    expect(cw.isOnClimbable(world, new Vec3f(0.5, 0.5, 0.5))).toBe(true)
   })
 
   it('waterBlockIds and lavaBlockIds are exposed', () => {
     const cw = new CollisionWorld(mockMcData({ water: 9, lava: 11 }))
-    expect(cw.waterBlockIds).toBeInstanceOf(Array)
-    expect(cw.lavaBlockIds).toBeInstanceOf(Array)
+    expect(cw.waterBlockIds).toBeInstanceOf(Set)
+    expect(cw.lavaBlockIds).toBeInstanceOf(Set)
   })
 })

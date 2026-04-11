@@ -7,7 +7,7 @@ const ARROW_WATER_DRAG = 0.6
 const ARROW_LAVA_DRAG = 1.0
 
 export function getArrowParams(mcData: IndexedData): BallisticsParams {
-  const minor = parseInt(mcData.version.minecraftVersion?.split('.')[1] ?? '8', 10)
+  const minor = parseInt(mcData.version?.minecraftVersion?.split('.')[1] ?? '8', 10)
   const proportional = minor >= 13
 
   const waterGravity = proportional ? ARROW_GRAVITY / 16 : 0.02
@@ -34,7 +34,7 @@ export function getTridentParams(mcData: IndexedData): BallisticsParams {
 }
 
 export function getFishingBobberParams(mcData: IndexedData): BallisticsParams {
-  const minor = parseInt(mcData.version.minecraftVersion?.split('.')[1] ?? '8', 10)
+  const minor = parseInt(mcData.version?.minecraftVersion?.split('.')[1] ?? '8', 10)
   const proportional = minor >= 13
   const waterGravity = proportional ? 0.03 / 16 : 0.02
   return {

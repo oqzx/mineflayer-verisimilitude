@@ -19,7 +19,7 @@ export interface VersionFeatures {
 }
 
 function detectFeatures(mcData: IndexedData): VersionFeatures {
-  const minorStr = mcData.version.minecraftVersion?.split('.')[1] ?? '8'
+  const minorStr = mcData.version?.minecraftVersion?.split('.')[1] ?? '8'
   const minor = parseInt(minorStr, 10)
   return {
     velocityBlocksOnTop: minor >= 15,
@@ -49,19 +49,20 @@ export class CollisionWorld {
     const b = mcData.blocksByName
 
     this.waterIds = new Set(
-      [b.water?.id, b.flowing_water?.id].filter((id): id is number => id != null),
+      [b['water']?.id, b['flowing_water']?.id].filter((id): id is number => id != null),
     )
 
     this.lavaIds = new Set(
-      [b.lava?.id, b.flowing_lava?.id].filter((id): id is number => id != null),
+      [b['lava']?.id, b['flowing_lava']?.id].filter((id): id is number => id != null),
     )
 
     this.waterLikeIds = new Set<number>()
     for (const name of ['seagrass', 'tall_seagrass', 'kelp', 'kelp_plant', 'bubble_column']) {
-      if (b[name]) this.waterLikeIds.add(b[name].id)
+      const entry = b[name]
+      if (entry) this.waterLikeIds.add(entry.id)
     }
 
-    this.webIds = new Set([b.cobweb?.id, b.web?.id].filter((id): id is number => id != null))
+    this.webIds = new Set([b['cobweb']?.id, b['web']?.id].filter((id): id is number => id != null))
 
     this.climbableIds = new Set(
       [
@@ -79,15 +80,15 @@ export class CollisionWorld {
         .filter((id): id is number => id != null),
     )
 
-    this.soulsandId = b.soul_sand?.id ?? -1
-    this.honeyblockId = b.honey_block?.id ?? -1
+    this.soulsandId = b['soul_sand']?.id ?? -1
+    this.honeyblockId = b['honey_block']?.id ?? -1
 
     this.slipSurfaces = [
-      { blockId: b.slime_block?.id ?? b.slime?.id ?? -1, slipperiness: 0.8 },
-      { blockId: b.ice?.id ?? -1, slipperiness: 0.98 },
-      { blockId: b.packed_ice?.id ?? -1, slipperiness: 0.98 },
-      { blockId: b.frosted_ice?.id ?? -1, slipperiness: 0.98 },
-      { blockId: b.blue_ice?.id ?? -1, slipperiness: 0.989 },
+      { blockId: b['slime_block']?.id ?? b['slime']?.id ?? -1, slipperiness: 0.8 },
+      { blockId: b['ice']?.id ?? -1, slipperiness: 0.98 },
+      { blockId: b['packed_ice']?.id ?? -1, slipperiness: 0.98 },
+      { blockId: b['frosted_ice']?.id ?? -1, slipperiness: 0.98 },
+      { blockId: b['blue_ice']?.id ?? -1, slipperiness: 0.989 },
     ].filter((s) => s.blockId !== -1)
   }
 
@@ -117,7 +118,7 @@ export class CollisionWorld {
             if (aabb.maxY > waterLevel) return true
           }
           const props = block.getProperties()
-          if (props.waterlogged === true && fluidIds === this.waterIds) {
+          if (props['waterlogged'] === true && fluidIds === this.waterIds) {
             if (aabb.maxY > y + 0.9) return true
           }
         }
@@ -138,7 +139,7 @@ export class CollisionWorld {
           const block = world.getBlock(new Vec3(x, y, z))
           if (!block) continue
           const isWater = this.waterIds.has(block.type) || this.waterLikeIds.has(block.type)
-          const isWaterlogged = block.getProperties().waterlogged === true
+          const isWaterlogged = block.getProperties()['waterlogged'] === true
           if (!isWater && !isWaterlogged) continue
           const waterLevel = this.getFluidSurfaceY(block, y)
           if (aabb.maxY <= waterLevel) continue
@@ -206,7 +207,7 @@ export class CollisionWorld {
   private getFluidSurfaceY(block: MinecraftBlock, blockY: number): number {
     if (this.waterLikeIds.has(block.type)) return blockY + 1
     const props = block.getProperties()
-    if (props.waterlogged === true) return blockY + 1
+    if (props['waterlogged'] === true) return blockY + 1
     const meta = block.metadata
     const depth = meta >= 8 ? 0 : meta
     return blockY + 1 - (depth + 1) / 9
@@ -278,7 +279,7 @@ export class CollisionWorld {
     if (!block) return -1
     if (this.waterLikeIds.has(block.type)) return 0
     const props = block.getProperties()
-    if (props.waterlogged === true) return 0
+    if (props['waterlogged'] === true) return 0
     if (!this.waterIds.has(block.type)) return -1
     const meta = block.metadata
     return meta >= 8 ? 0 : meta

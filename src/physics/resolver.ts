@@ -1,5 +1,4 @@
-import { Vec3 } from 'vec3'
-import { f32, f32add, f32sub } from '../math/precision'
+import { f32add, f32sub } from '../math/precision'
 import { Vec3f } from '../math/vec3f'
 import { AABB } from '../math/aabb'
 import type { CollisionWorld } from '../collision/world'
@@ -104,9 +103,9 @@ export function resolveCollisions(
   const onGround = collidedY && origDy < 0
 
   if (stepHeight > 0 && (onGround || (collidedY && origDy < 0)) && (collidedX || collidedZ)) {
-    let sdx = origDx
-    let sdy = stepHeight
-    let sdz = origDz
+    const sdx = origDx
+    const sdy = stepHeight
+    const sdz = origDz
 
     const BB_XZ = bb.clone().expand(Math.abs(sdx), 0, Math.abs(sdz))
 

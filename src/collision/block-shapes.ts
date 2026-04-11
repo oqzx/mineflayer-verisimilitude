@@ -38,7 +38,7 @@ export class VanillaBlockShapeProvider {
   private readonly glassPaneIds: Set<number>
 
   constructor(mcData: IndexedData) {
-    const allBlocks = Object.values(mcData.blocks)
+    const allBlocks = Object.values(mcData.blocks ?? {})
 
     this.wallIds = new Set(allBlocks.filter((b) => b.name.endsWith('_wall')).map((b) => b.id))
 

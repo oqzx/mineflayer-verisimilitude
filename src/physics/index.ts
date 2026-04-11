@@ -1,9 +1,9 @@
-export { PlayerPhysics } from './player-physics'
+export { PlayerPhysics } from './player-physics.js'
 export {
   getPlayerBB,
   resolveCollisions,
   PLAYER_HALF_WIDTH,
   PLAYER_HEIGHT,
   PLAYER_STEP_HEIGHT,
-} from './resolver'
-export type { CollisionResult } from './resolver'
+} from './resolver.js'
+export type { CollisionResult } from './resolver.js'

@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest'
-import { AABB } from '../math/aabb'
-import { Vec3f } from '../math/vec3f'
-import { f32, f32add, f32sub, f32mul, f32div } from '../math/precision'
-import { Matrix } from '../math/matrix'
-import { CollisionWorld } from '../collision/world'
+import { AABB } from '../math/aabb.js'
+import { Vec3f } from '../math/vec3f.js'
+import { f32, f32add, f32sub, f32mul, f32div } from '../math/precision.js'
+import { Matrix } from '../math/matrix.js'
+import { CollisionWorld } from '../collision/world.js'
 import type { IndexedData } from 'minecraft-data'
-import type { MinecraftWorld, MinecraftBlock } from '../types'
+import type { MinecraftWorld, MinecraftBlock } from '../types.js'
 import { Vec3 } from 'vec3'
 
 function mockMcData(extraBlocks: Record<string, number> = {}): IndexedData {

@@ -1,3 +1,3 @@
-export { VanillaBlockShapeProvider } from './block-shapes'
-export { CollisionWorld } from './world'
-export type { VersionFeatures } from './world'
+export { VanillaBlockShapeProvider } from './block-shapes.js'
+export { CollisionWorld } from './world.js'
+export type { VersionFeatures } from './world.js'

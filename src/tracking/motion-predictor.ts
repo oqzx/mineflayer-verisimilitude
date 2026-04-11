@@ -1,9 +1,9 @@
 import type { IndexedData } from 'minecraft-data'
-import { Matrix } from '../math/matrix'
-import { Vec3f } from '../math/vec3f'
-import { PlayerPhysics } from '../physics/player-physics'
-import { IMMFilter } from './imm-filter'
-import type { IMMModel, MinecraftWorld, EntityPhysicsState } from '../types'
+import { Matrix } from '../math/matrix.js'
+import { Vec3f } from '../math/vec3f.js'
+import { PlayerPhysics } from '../physics/player-physics.js'
+import { IMMFilter } from './imm-filter.js'
+import type { IMMModel, MinecraftWorld, EntityPhysicsState } from '../types.js'
 
 interface Vec3Like {
   x: number

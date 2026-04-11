@@ -1,17 +1,17 @@
 import type { Vec3 } from 'vec3'
 import type { IndexedData } from 'minecraft-data'
-import { f32, f32add, f32sub, f32mul, f32div } from '../math/precision'
-import { Vec3f } from '../math/vec3f'
-import { AABB } from '../math/aabb'
-import { CollisionWorld } from '../collision/world'
-import { getArrowParams } from './params'
+import { f32, f32add, f32sub, f32mul, f32div } from '../math/precision.js'
+import { Vec3f } from '../math/vec3f.js'
+import { AABB } from '../math/aabb.js'
+import { CollisionWorld } from '../collision/world.js'
+import { getArrowParams } from './params.js'
 import type {
   BallisticsParams,
   ProjectileState,
   ProjectileTickResult,
   TrajectoryResult,
   MinecraftWorld,
-} from '../types'
+} from '../types.js'
 
 const PROJECTILE_HALF_SIZE = 0.25
 const TICK_DURATION = 0.05

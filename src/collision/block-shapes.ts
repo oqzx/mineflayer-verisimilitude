@@ -1,7 +1,7 @@
 import type { Vec3 } from 'vec3'
 import type { IndexedData } from 'minecraft-data'
-import { AABB } from '../math/aabb'
-import type { MinecraftWorld } from '../types'
+import { AABB } from '../math/aabb.js'
+import type { MinecraftWorld } from '../types.js'
 
 interface DirectionShape {
   dx: number

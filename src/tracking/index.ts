@@ -1,2 +1,2 @@
-export { IMMFilter } from './imm-filter'
-export { MotionPredictor } from './motion-predictor'
+export { IMMFilter } from './imm-filter.js'
+export { MotionPredictor } from './motion-predictor.js'

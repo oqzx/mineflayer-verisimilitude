@@ -1,5 +1,5 @@
 import type { Vec3 } from 'vec3'
-import { f32, f32add, f32sub } from './precision'
+import { f32, f32add, f32sub } from './precision.js'
 
 export class AABB {
   constructor(

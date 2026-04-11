@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest'
-import { MotionPredictor } from '../tracking/motion-predictor'
+import { MotionPredictor } from '../tracking/motion-predictor.js'
 import type { IndexedData } from 'minecraft-data'
-import type { MinecraftWorld, MinecraftBlock } from '../types'
+import type { MinecraftWorld, MinecraftBlock } from '../types.js'
 import { Vec3 } from 'vec3'
-import { Vec3f } from '../math/vec3f'
+import { Vec3f } from '../math/vec3f.js'
 
 function mockMcData(): IndexedData {
   return { blocksByName: {} } as unknown as IndexedData

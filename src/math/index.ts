@@ -1,3 +1,3 @@
-export { Vec3f } from './vec3f'
-export { AABB } from './aabb'
-export { Matrix } from './matrix'
+export { Vec3f } from './vec3f.js'
+export { AABB } from './aabb.js'
+export { Matrix } from './matrix.js'

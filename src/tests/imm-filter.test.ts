@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { IMMFilter } from '../tracking/imm-filter'
-import { Matrix } from '../math/matrix'
+import { IMMFilter } from '../tracking/imm-filter.js'
+import { Matrix } from '../math/matrix.js'
 
 function makeH(): Matrix {
   const H = Matrix.zero(3, 9)

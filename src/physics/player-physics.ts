@@ -1,10 +1,10 @@
 import { Vec3 } from 'vec3'
 import type { IndexedData } from 'minecraft-data'
-import { f32, f32mul, f32sub } from '../math/precision'
-import { Vec3f } from '../math/vec3f'
-import { CollisionWorld } from '../collision/world'
-import { getPlayerBB, resolveCollisions, PLAYER_STEP_HEIGHT } from './resolver'
-import type { EntityPhysicsState, PhysicsTickResult, MinecraftWorld } from '../types'
+import { f32, f32mul, f32sub } from '../math/precision.js'
+import { Vec3f } from '../math/vec3f.js'
+import { CollisionWorld } from '../collision/world.js'
+import { getPlayerBB, resolveCollisions, PLAYER_STEP_HEIGHT } from './resolver.js'
+import type { EntityPhysicsState, PhysicsTickResult, MinecraftWorld } from '../types.js'
 
 const GRAVITY = 0.08
 const AIRDRAG = f32(1 - 0.02)

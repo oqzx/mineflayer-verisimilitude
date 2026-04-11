@@ -1,8 +1,8 @@
-import { f32add, f32sub } from '../math/precision'
-import { Vec3f } from '../math/vec3f'
-import { AABB } from '../math/aabb'
-import type { CollisionWorld } from '../collision/world'
-import type { MinecraftWorld } from '../types'
+import { f32add, f32sub } from '../math/precision.js'
+import { Vec3f } from '../math/vec3f.js'
+import { AABB } from '../math/aabb.js'
+import type { CollisionWorld } from '../collision/world.js'
+import type { MinecraftWorld } from '../types.js'
 
 export const PLAYER_HALF_WIDTH = 0.3
 export const PLAYER_HEIGHT = 1.8

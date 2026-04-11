@@ -1,5 +1,5 @@
 import type { IndexedData } from 'minecraft-data'
-import type { BallisticsParams } from '../types'
+import type { BallisticsParams } from '../types.js'
 
 const ARROW_GRAVITY = 0.05
 const ARROW_DRAG = Math.fround(0.99)

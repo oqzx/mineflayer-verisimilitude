@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { brentMinimize } from '../aiming/brent'
+import { brentMinimize } from '../aiming/brent.js'
 
 describe('brentMinimize', () => {
   it('finds minimum of x² at x=0', () => {

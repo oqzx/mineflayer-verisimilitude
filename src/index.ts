@@ -1,13 +1,13 @@
 import type { Bot } from 'mineflayer'
 import type { Vec3 } from 'vec3'
-import type { MinecraftBlock, MinecraftWorld } from './types'
+import type { MinecraftBlock, MinecraftWorld } from './types.js'
 
-export * from './math'
-export * from './collision'
-export * from './physics'
-export * from './tracking'
-export * from './ballistics'
-export * from './aiming'
+export * from './math/index.js'
+export * from './collision/index.js'
+export * from './physics/index.js'
+export * from './tracking/index.js'
+export * from './ballistics/index.js'
+export * from './aiming/index.js'
 export type {
   MinecraftBlock,
   MinecraftWorld,
@@ -21,7 +21,7 @@ export type {
   ResolvedAim,
   AimResult,
   AimSolverConfig,
-} from './types'
+} from './types.js'
 
 export function createWorld(bot: Bot): MinecraftWorld {
   return {

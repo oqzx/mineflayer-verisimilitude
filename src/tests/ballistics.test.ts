@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
-import { BallisticsEngine } from '../ballistics/engine'
-import { Vec3f } from '../math/vec3f'
-import type { MinecraftWorld, MinecraftBlock } from '../types'
+import { BallisticsEngine } from '../ballistics/engine.js'
+import { Vec3f } from '../math/vec3f.js'
+import type { MinecraftWorld, MinecraftBlock } from '../types.js'
 import type { IndexedData } from 'minecraft-data'
 import { Vec3 } from 'vec3'
 

@@ -1,11 +1,11 @@
 import type { Bot } from 'mineflayer'
 import type { Entity } from 'prismarine-entity'
-import { Vec3f } from '../math/vec3f'
-import { BallisticsEngine } from '../ballistics/engine'
-import { MotionPredictor } from '../tracking/motion-predictor'
-import { brentMinimize } from './brent'
-import { detectBridgeEdge } from './bridge'
-import type { AimResult, AimSolverConfig, ResolvedAim, MinecraftWorld } from '../types'
+import { Vec3f } from '../math/vec3f.js'
+import { BallisticsEngine } from '../ballistics/engine.js'
+import { MotionPredictor } from '../tracking/motion-predictor.js'
+import { brentMinimize } from './brent.js'
+import { detectBridgeEdge } from './bridge.js'
+import type { AimResult, AimSolverConfig, ResolvedAim, MinecraftWorld } from '../types.js'
 
 const MAX_FLIGHT_TICKS = 200
 const COARSE_YAW_STEPS = 24

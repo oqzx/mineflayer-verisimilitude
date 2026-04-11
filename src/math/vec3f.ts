@@ -1,5 +1,5 @@
 import { Vec3 } from 'vec3'
-import { f32, f32add, f32sub, f32mul, f32div } from './precision'
+import { f32, f32add, f32sub, f32mul, f32div } from './precision.js'
 
 interface Vec3Like {
   x: number

@@ -1,6 +1,6 @@
 import type { Vec3 } from 'vec3'
-import type { Vec3f } from './math/vec3f'
-import type { Matrix } from './math/matrix'
+import type { Vec3f } from './math/vec3f.js'
+import type { Matrix } from './math/matrix.js'
 
 export interface MinecraftBlock {
   type: number

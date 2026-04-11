@@ -1,5 +1,5 @@
-import { Matrix } from '../math/matrix'
-import type { IMMModel } from '../types'
+import { Matrix } from '../math/matrix.js'
+import type { IMMModel } from '../types.js'
 
 const STATE_DIM = 9
 

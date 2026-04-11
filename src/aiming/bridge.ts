@@ -1,7 +1,7 @@
 import { Vec3 } from 'vec3'
 import type { Bot } from 'mineflayer'
 import type { Entity } from 'prismarine-entity'
-import { Vec3f } from '../math/vec3f'
+import { Vec3f } from '../math/vec3f.js'
 
 export interface BridgeEdge {
   edgeDirection: Vec3f

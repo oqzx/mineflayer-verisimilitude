@@ -1,10 +1,10 @@
 import { Vec3 } from 'vec3'
 import type { IndexedData } from 'minecraft-data'
-import type { AABB } from '../math/aabb'
-import { Vec3f } from '../math/vec3f'
-import { f32 } from '../math/precision'
-import { VanillaBlockShapeProvider } from './block-shapes'
-import type { MinecraftBlock, MinecraftWorld } from '../types'
+import type { AABB } from '../math/aabb.js'
+import { Vec3f } from '../math/vec3f.js'
+import { f32 } from '../math/precision.js'
+import { VanillaBlockShapeProvider } from './block-shapes.js'
+import type { MinecraftBlock, MinecraftWorld } from '../types.js'
 
 interface BlockSurface {
   blockId: number

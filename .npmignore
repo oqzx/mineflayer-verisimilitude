@@ -1,0 +1,10 @@
+src/
+examples/
+.github/
+*.config.mjs
+*.config.ts
+tsconfig*.json
+.prettierrc
+.prettierignore
+.gitignore
+.eslintignore

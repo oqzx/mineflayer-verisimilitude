@@ -1,0 +1,47 @@
+{
+  "name": "mineflayer-verisimilitude",
+  "version": "1.1.0",
+  "description": "Minecraft physics simulation, ballistics, and aim resolution for mineflayer.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc --project tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix --max-warnings 0",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "prepublish": "npm run build"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "mineflayer": ">=4.0.0",
+    "minecraft-data": ">=3.0.0",
+    "prismarine-entity": ">=2.0.0",
+    "vec3": ">=0.1.7"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "@vitest/coverage-v8": "^2.0.0",
+    "eslint": "^10.2.0",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.8.2",
+    "typescript": "^6.0.2",
+    "typescript-eslint": "^8.58.1",
+    "vec3": "^0.1.7",
+    "vitest": "^2.0.0"
+  }
+}
+

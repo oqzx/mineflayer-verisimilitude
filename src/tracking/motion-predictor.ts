@@ -103,13 +103,16 @@ export class MotionPredictor {
     }
 
     const state = this.filter.getState()
-
     const lateralAcc = new Vec3f(state[6] ?? 0, 0, state[8] ?? 0)
 
     const simState: EntityPhysicsState = {
       pos: new Vec3f(state[0] ?? 0, state[1] ?? 0, state[2] ?? 0),
       vel: new Vec3f(state[3] ?? 0, state[4] ?? 0, state[5] ?? 0),
       onGround: this.jumpState.lastOnGround,
+      isCollidedHorizontally: false,
+      isInWater: false,
+      isInLava: false,
+      isInWeb: false,
       sneaking: this.lastSneaking,
       sprinting: this.lastSprinting,
       jumpTicks: 0,
@@ -127,10 +130,14 @@ export class MotionPredictor {
         simState.vel.y,
         simState.vel.z + lateralAcc.z * dt,
       )
-      const result = this.physics.simulateTick(simState, this.world, dt)
+      const result = this.physics.simulateTick(simState, this.world)
       simState.pos = result.pos
       simState.vel = result.vel
       simState.onGround = result.onGround
+      simState.isCollidedHorizontally = result.isCollidedHorizontally
+      simState.isInWater = result.isInWater
+      simState.isInLava = result.isInLava
+      simState.isInWeb = result.isInWeb
       trajectory.push(result.pos.clone())
     }
 
@@ -172,9 +179,7 @@ function buildQStrafe(
   for (let i = 0; i < 3; i++) {
     q.set(i, i, posNoise)
     q.set(i + 3, i + 3, velNoise)
-
-    const accNoise = i === 1 ? vertAccNoise : horizAccNoise
-    q.set(i + 6, i + 6, accNoise)
+    q.set(i + 6, i + 6, i === 1 ? vertAccNoise : horizAccNoise)
   }
   return q
 }

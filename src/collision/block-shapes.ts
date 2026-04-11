@@ -9,132 +9,67 @@ interface DirectionShape {
   shape: number[]
 }
 
+const WALL_DIRS: DirectionShape[] = [
+  { dx: 0, dz: -1, shape: [0.25, 0, 0, 0.75, 1.5, 0.25] },
+  { dx: 1, dz: 0, shape: [0.75, 0, 0.25, 1, 1.5, 0.75] },
+  { dx: 0, dz: 1, shape: [0.25, 0, 0.75, 0.75, 1.5, 1] },
+  { dx: -1, dz: 0, shape: [0, 0, 0.25, 0.25, 1.5, 0.75] },
+]
+
+const FENCE_DIRS: DirectionShape[] = [
+  { dx: 0, dz: -1, shape: [0.375, 0, 0, 0.625, 1.5, 0.375] },
+  { dx: 1, dz: 0, shape: [0.625, 0, 0.375, 1, 1.5, 0.625] },
+  { dx: 0, dz: 1, shape: [0.375, 0, 0.625, 0.625, 1.5, 1] },
+  { dx: -1, dz: 0, shape: [0, 0, 0.375, 0.375, 1.5, 0.625] },
+]
+
+const PANE_DIRS: DirectionShape[] = [
+  { dx: 0, dz: -1, shape: [0.4375, 0, 0, 0.5625, 1, 0.4375] },
+  { dx: 1, dz: 0, shape: [0.5625, 0, 0.4375, 1, 1, 0.5625] },
+  { dx: 0, dz: 1, shape: [0.4375, 0, 0.5625, 0.5625, 1, 1] },
+  { dx: -1, dz: 0, shape: [0, 0, 0.4375, 0.4375, 1, 0.5625] },
+]
+
 export class VanillaBlockShapeProvider {
   private readonly wallIds: Set<number>
   private readonly fenceIds: Set<number>
   private readonly paneIds: Set<number>
   private readonly fenceGateIds: Set<number>
-
-  private static readonly WALL_DIRS: DirectionShape[] = [
-    { dx: 0, dz: -1, shape: [0.25, 0, 0, 0.75, 1.5, 0.25] },
-    { dx: 1, dz: 0, shape: [0.75, 0, 0.25, 1, 1.5, 0.75] },
-    { dx: 0, dz: 1, shape: [0.25, 0, 0.75, 0.75, 1.5, 1] },
-    { dx: -1, dz: 0, shape: [0, 0, 0.25, 0.25, 1.5, 0.75] },
-  ]
-
-  private static readonly FENCE_DIRS: DirectionShape[] = [
-    { dx: 0, dz: -1, shape: [0.375, 0, 0, 0.625, 1.5, 0.375] },
-    { dx: 1, dz: 0, shape: [0.625, 0, 0.375, 1, 1.5, 0.625] },
-    { dx: 0, dz: 1, shape: [0.375, 0, 0.625, 0.625, 1.5, 1] },
-    { dx: -1, dz: 0, shape: [0, 0, 0.375, 0.375, 1.5, 0.625] },
-  ]
-
-  private static readonly PANE_DIRS: DirectionShape[] = [
-    { dx: 0, dz: -1, shape: [0.4375, 0, 0, 0.5625, 1, 0.4375] },
-    { dx: 1, dz: 0, shape: [0.5625, 0, 0.4375, 1, 1, 0.5625] },
-    { dx: 0, dz: 1, shape: [0.4375, 0, 0.5625, 0.5625, 1, 1] },
-    { dx: -1, dz: 0, shape: [0, 0, 0.4375, 0.4375, 1, 0.5625] },
-  ]
+  private readonly glassPaneIds: Set<number>
 
   constructor(mcData: IndexedData) {
-    const byName = (name: string): number => mcData.blocksByName[name]?.id ?? -1
+    const allBlocks = Object.values(mcData.blocks)
 
-    this.wallIds = new Set(
-      [
-        'cobblestone_wall',
-        'mossy_cobblestone_wall',
-        'stone_brick_wall',
-        'mossy_stone_brick_wall',
-        'granite_wall',
-        'diorite_wall',
-        'andesite_wall',
-        'sandstone_wall',
-        'red_sandstone_wall',
-        'brick_wall',
-        'prismarine_wall',
-        'nether_brick_wall',
-        'red_nether_brick_wall',
-        'end_stone_brick_wall',
-        'blackstone_wall',
-        'polished_blackstone_wall',
-        'polished_blackstone_brick_wall',
-        'cobbled_deepslate_wall',
-        'polished_deepslate_wall',
-        'deepslate_tile_wall',
-        'deepslate_brick_wall',
-        'tuff_wall',
-        'tuff_brick_wall',
-        'polished_tuff_wall',
-        'mud_brick_wall',
-        'resin_brick_wall',
-      ]
-        .map(byName)
-        .filter((id) => id !== -1),
-    )
+    this.wallIds = new Set(allBlocks.filter((b) => b.name.endsWith('_wall')).map((b) => b.id))
 
     this.fenceIds = new Set(
-      [
-        'fence',
-        'spruce_fence',
-        'birch_fence',
-        'jungle_fence',
-        'acacia_fence',
-        'dark_oak_fence',
-        'mangrove_fence',
-        'bamboo_fence',
-        'cherry_fence',
-        'pale_oak_fence',
-        'crimson_fence',
-        'warped_fence',
-        'nether_brick_fence',
-      ]
-        .map(byName)
-        .filter((id) => id !== -1),
+      allBlocks
+        .filter((b) => b.name.endsWith('_fence') && !b.name.endsWith('_fence_gate'))
+        .map((b) => b.id),
     )
 
     this.paneIds = new Set(
-      [
-        'glass_pane',
-        'iron_bars',
-        'white_stained_glass_pane',
-        'orange_stained_glass_pane',
-        'magenta_stained_glass_pane',
-        'light_blue_stained_glass_pane',
-        'yellow_stained_glass_pane',
-        'lime_stained_glass_pane',
-        'pink_stained_glass_pane',
-        'gray_stained_glass_pane',
-        'light_gray_stained_glass_pane',
-        'cyan_stained_glass_pane',
-        'purple_stained_glass_pane',
-        'blue_stained_glass_pane',
-        'brown_stained_glass_pane',
-        'green_stained_glass_pane',
-        'red_stained_glass_pane',
-        'black_stained_glass_pane',
-        'tinted_glass',
-      ]
-        .map(byName)
-        .filter((id) => id !== -1),
+      allBlocks
+        .filter(
+          (b) => b.name.endsWith('_pane') || b.name === 'iron_bars' || b.name === 'tinted_glass',
+        )
+        .map((b) => b.id),
     )
 
     this.fenceGateIds = new Set(
-      [
-        'fence_gate',
-        'spruce_fence_gate',
-        'birch_fence_gate',
-        'jungle_fence_gate',
-        'acacia_fence_gate',
-        'dark_oak_fence_gate',
-        'mangrove_fence_gate',
-        'bamboo_fence_gate',
-        'cherry_fence_gate',
-        'pale_oak_fence_gate',
-        'crimson_fence_gate',
-        'warped_fence_gate',
-      ]
-        .map(byName)
-        .filter((id) => id !== -1),
+      allBlocks.filter((b) => b.name.endsWith('_fence_gate')).map((b) => b.id),
+    )
+
+    this.glassPaneIds = new Set(
+      allBlocks
+        .filter(
+          (b) =>
+            b.name === 'glass_pane' ||
+            b.name.endsWith('_stained_glass_pane') ||
+            b.name === 'tinted_glass' ||
+            b.name === 'glass',
+        )
+        .map((b) => b.id),
     )
   }
 
@@ -154,13 +89,14 @@ export class VanillaBlockShapeProvider {
 
   private wallShapes(world: MinecraftWorld, pos: Vec3): AABB[] {
     const shapes: AABB[] = [AABB.fromBlockShape([0.25, 0, 0.25, 0.75, 1.5, 0.75], pos)]
-    for (const { dx, dz, shape } of VanillaBlockShapeProvider.WALL_DIRS) {
+    for (const { dx, dz, shape } of WALL_DIRS) {
       const neighbor = world.getBlock(pos.offset(dx, 0, dz))
+      if (!neighbor) continue
       if (
-        neighbor &&
-        (this.wallIds.has(neighbor.type) ||
-          this.fenceGateIds.has(neighbor.type) ||
-          neighbor.name.includes('glass'))
+        this.wallIds.has(neighbor.type) ||
+        this.fenceGateIds.has(neighbor.type) ||
+        this.isGlassLike(neighbor.name) ||
+        neighbor.boundingBox === 'block'
       ) {
         shapes.push(AABB.fromBlockShape(shape, pos))
       }
@@ -170,9 +106,14 @@ export class VanillaBlockShapeProvider {
 
   private fenceShapes(world: MinecraftWorld, pos: Vec3): AABB[] {
     const shapes: AABB[] = [AABB.fromBlockShape([0.375, 0, 0.375, 0.625, 1.5, 0.625], pos)]
-    for (const { dx, dz, shape } of VanillaBlockShapeProvider.FENCE_DIRS) {
+    for (const { dx, dz, shape } of FENCE_DIRS) {
       const neighbor = world.getBlock(pos.offset(dx, 0, dz))
-      if (neighbor && (this.fenceIds.has(neighbor.type) || this.fenceGateIds.has(neighbor.type))) {
+      if (!neighbor) continue
+      if (
+        this.fenceIds.has(neighbor.type) ||
+        this.fenceGateIds.has(neighbor.type) ||
+        neighbor.boundingBox === 'block'
+      ) {
         shapes.push(AABB.fromBlockShape(shape, pos))
       }
     }
@@ -181,17 +122,21 @@ export class VanillaBlockShapeProvider {
 
   private paneShapes(world: MinecraftWorld, pos: Vec3): AABB[] {
     const shapes: AABB[] = [AABB.fromBlockShape([0.4375, 0, 0.4375, 0.5625, 1, 0.5625], pos)]
-    for (const { dx, dz, shape } of VanillaBlockShapeProvider.PANE_DIRS) {
+    for (const { dx, dz, shape } of PANE_DIRS) {
       const neighbor = world.getBlock(pos.offset(dx, 0, dz))
+      if (!neighbor) continue
       if (
-        neighbor &&
-        (this.paneIds.has(neighbor.type) ||
-          neighbor.name.includes('glass') ||
-          neighbor.name.includes('glowstone'))
+        this.paneIds.has(neighbor.type) ||
+        this.isGlassLike(neighbor.name) ||
+        neighbor.boundingBox === 'block'
       ) {
         shapes.push(AABB.fromBlockShape(shape, pos))
       }
     }
     return shapes
+  }
+
+  private isGlassLike(name: string): boolean {
+    return name.includes('glass') || name.includes('glowstone')
   }
 }

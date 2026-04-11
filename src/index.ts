@@ -33,6 +33,9 @@ export function createWorld(bot: Bot): MinecraftWorld {
         name: block.name,
         boundingBox: block.boundingBox as 'block' | 'empty',
         shapes: block.shapes as number[][],
+        position: pos,
+        metadata: block.metadata,
+        getProperties: () => block.getProperties() as Record<string, unknown>,
       }
     },
   }

@@ -7,6 +7,9 @@ export interface MinecraftBlock {
   name: string
   boundingBox: 'block' | 'empty'
   shapes: number[][]
+  position: Vec3
+  metadata: number
+  getProperties(): Record<string, unknown>
 }
 
 export interface MinecraftWorld {
@@ -17,12 +20,20 @@ export interface PhysicsTickResult {
   pos: Vec3f
   vel: Vec3f
   onGround: boolean
+  isCollidedHorizontally: boolean
+  isInWater: boolean
+  isInLava: boolean
+  isInWeb: boolean
 }
 
 export interface EntityPhysicsState {
   pos: Vec3f
   vel: Vec3f
   onGround: boolean
+  isCollidedHorizontally: boolean
+  isInWater: boolean
+  isInLava: boolean
+  isInWeb: boolean
   sneaking: boolean
   sprinting: boolean
   jumpTicks: number
@@ -57,6 +68,7 @@ export interface BallisticsParams {
   initialVelocity: number
   drag: number
   gravity: number
+  gravityThenDrag: boolean
   waterDrag: number
   lavaDrag: number
   waterGravity: number

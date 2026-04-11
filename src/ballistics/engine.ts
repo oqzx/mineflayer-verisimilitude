@@ -4,7 +4,7 @@ import { f32, f32add, f32sub, f32mul, f32div } from '../math/precision'
 import { Vec3f } from '../math/vec3f'
 import { AABB } from '../math/aabb'
 import { CollisionWorld } from '../collision/world'
-import { DEFAULT_ARROW_PARAMS } from './params'
+import { getArrowParams } from './params'
 import type {
   BallisticsParams,
   ProjectileState,
@@ -15,7 +15,6 @@ import type {
 
 const PROJECTILE_HALF_SIZE = 0.25
 const TICK_DURATION = 0.05
-
 const STEP_SIZE = 0.05
 const VOID_Y = -64
 
@@ -23,9 +22,9 @@ export class BallisticsEngine {
   private readonly collision: CollisionWorld
   private readonly params: BallisticsParams
 
-  constructor(mcData: IndexedData, params: BallisticsParams = DEFAULT_ARROW_PARAMS) {
+  constructor(mcData: IndexedData, params?: BallisticsParams) {
     this.collision = new CollisionWorld(mcData)
-    this.params = { ...params }
+    this.params = params ?? getArrowParams(mcData)
   }
 
   simulateTick(state: ProjectileState, world: MinecraftWorld): ProjectileTickResult {
@@ -37,9 +36,7 @@ export class BallisticsEngine {
 
     for (let i = 0; i < steps; i++) {
       const nextPos = pos.add(delta)
-
       const sweptBB = this.sweptProjectileBB(pos, nextPos)
-
       if (this.collision.getCollisionBoxes(world, sweptBB).length > 0) {
         return {
           pos,
@@ -53,33 +50,55 @@ export class BallisticsEngine {
       pos = nextPos
     }
 
-    const inWater = this.collision.isInFluid(world, pos, this.collision.waterBlockIds)
-    const inLava = !inWater && this.collision.isInFluid(world, pos, this.collision.lavaBlockIds)
-    const inWeb = !inWater && !inLava && this.collision.isInWeb(world, pos)
+    const pointBB = this.projectileBB(pos)
+    const isInWeb = this.collision.isInWeb(world, pointBB)
+    const isInWater =
+      !isInWeb && this.collision.isInFluidBB(world, pointBB, this.collision.waterBlockIds)
+    const isInLava =
+      !isInWeb &&
+      !isInWater &&
+      this.collision.isInFluidBB(world, pointBB, this.collision.lavaBlockIds)
 
-    if (inWeb) {
+    if (isInWeb) {
       vel = new Vec3f(0, 0, 0)
-    } else if (inWater) {
-      vel = new Vec3f(
-        f32mul(vel.x, this.params.waterDrag),
-        f32sub(f32mul(vel.y, this.params.waterDrag), this.params.waterGravity),
-        f32mul(vel.z, this.params.waterDrag),
+    } else if (isInWater) {
+      vel = this.applyDragAndGravity(
+        vel,
+        this.params.waterDrag,
+        this.params.waterGravity,
+        this.params.gravityThenDrag,
       )
-    } else if (inLava) {
-      vel = new Vec3f(
-        f32mul(vel.x, this.params.lavaDrag),
-        f32sub(f32mul(vel.y, this.params.lavaDrag), this.params.lavaGravity),
-        f32mul(vel.z, this.params.lavaDrag),
+    } else if (isInLava) {
+      vel = this.applyDragAndGravity(
+        vel,
+        this.params.lavaDrag,
+        this.params.lavaGravity,
+        this.params.gravityThenDrag,
       )
     } else {
-      vel = new Vec3f(
-        f32mul(vel.x, this.params.drag),
-        f32sub(f32mul(vel.y, this.params.drag), this.params.gravity),
-        f32mul(vel.z, this.params.drag),
+      vel = this.applyDragAndGravity(
+        vel,
+        this.params.drag,
+        this.params.gravity,
+        this.params.gravityThenDrag,
       )
     }
 
-    return { pos, vel, inWater, inLava, inWeb, hit: false }
+    return { pos, vel, inWater: isInWater, inLava: isInLava, inWeb: isInWeb, hit: false }
+  }
+
+  private applyDragAndGravity(
+    vel: Vec3f,
+    drag: number,
+    gravity: number,
+    gravityThenDrag: boolean,
+  ): Vec3f {
+    const d = f32(drag)
+    const g = f32(gravity)
+    if (gravityThenDrag) {
+      return new Vec3f(f32mul(vel.x, d), f32mul(f32sub(vel.y, g), d), f32mul(vel.z, d))
+    }
+    return new Vec3f(f32mul(vel.x, d), f32sub(f32mul(vel.y, d), g), f32mul(vel.z, d))
   }
 
   generateTrajectory(
@@ -147,11 +166,9 @@ export class BallisticsEngine {
     const tHi = tickTimes[hi] ?? 0
     const p0 = positions[lo]
     const p1 = positions[hi]
-
     if (!p0 || !p1) return firstPos
 
     const alpha = f32div(f32sub(time, tLo), f32sub(tHi, tLo))
-
     return new Vec3f(
       f32add(p0.x, f32mul(f32sub(p1.x, p0.x), alpha)),
       f32add(p0.y, f32mul(f32sub(p1.y, p0.y), alpha)),

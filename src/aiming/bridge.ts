@@ -44,7 +44,8 @@ export function detectBridgeEdge(bot: Bot, target: Entity): BridgeEdge | null {
 
   const edgeProbeX = tp.x + bestDir.x * EDGE_PROBE_LATERAL
   const edgeProbeZ = tp.z + bestDir.z * EDGE_PROBE_LATERAL
-  const distToEdge = Math.sqrt((edgeProbeX - tp.x) ** 2 + (edgeProbeZ - tp.z) ** 2) - EDGE_PROBE_LATERAL
+  const distToEdge =
+    Math.sqrt((edgeProbeX - tp.x) ** 2 + (edgeProbeZ - tp.z) ** 2) - EDGE_PROBE_LATERAL
   if (distToEdge > MAX_TARGET_EDGE_DISTANCE) return null
 
   const perps = cardinals.filter((d) => Math.abs(d.x * bestDir.x + d.z * bestDir.z) < 0.1)

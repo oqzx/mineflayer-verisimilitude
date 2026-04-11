@@ -81,7 +81,6 @@ describe('BallisticsEngine', () => {
 
   describe('generateTrajectory — block collision', () => {
     it('stops when hitting a solid block', () => {
-
       const world = worldWithBlock(0, 64, 5)
       const result = engine.generateTrajectory(new Vec3(0, 64, 0), 0, 0, 200, world)
 
@@ -91,7 +90,6 @@ describe('BallisticsEngine', () => {
 
   describe('swept AABB — thin block anti-tunnelling', () => {
     it('detects collision with thin block when approached head-on', () => {
-
       const world = worldWithBlock(0, 64, 3)
       const resultHit = engine.generateTrajectory(new Vec3(0, 64, 0), 0, 0, 200, world)
 

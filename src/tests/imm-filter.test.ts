@@ -87,14 +87,12 @@ describe('IMMFilter', () => {
   })
 
   it('handles near-singular S matrix gracefully (does not throw)', () => {
-
     const tinyR = Matrix.identity(3).scale(1e-15)
     const filter = new IMMFilter([0, 0, 0, 0, 0, 0, 0, 0, 0], 1e-8, models, weights)
     expect(() => filter.step([0, 0, 0], H, tinyR, 0.05)).not.toThrow()
   })
 
   it('covariance remains symmetric and positive after many steps', () => {
-
     const filter = new IMMFilter([0, 0, 0, 0, 0, 0, 0, 0, 0], 1.0, models, weights)
     for (let i = 0; i < 50; i++) {
       filter.step([i * 0.05, 0, 0], H, R, 0.05)
@@ -106,9 +104,18 @@ describe('IMMFilter', () => {
   })
 
   it('custom transition matrix is respected', () => {
-
-    const stay1 = [[1, 0, 0], [1, 0, 0], [1, 0, 0]]
-    const filter = new IMMFilter([0, 0, 0, 0, 0, 0, 0, 0, 0], 0.1, models, [0.33, 0.34, 0.33], stay1)
+    const stay1 = [
+      [1, 0, 0],
+      [1, 0, 0],
+      [1, 0, 0],
+    ]
+    const filter = new IMMFilter(
+      [0, 0, 0, 0, 0, 0, 0, 0, 0],
+      0.1,
+      models,
+      [0.33, 0.34, 0.33],
+      stay1,
+    )
     for (let i = 0; i < 20; i++) {
       filter.step([0, 0, 0], H, R, 0.05)
     }

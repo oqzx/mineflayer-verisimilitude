@@ -70,7 +70,6 @@ describe('AABB', () => {
     const a = new AABB(1, 2, 3, 4, 5, 6)
     const b = a.clone()
     expect(b.minX).toBe(a.minX)
-
     ;(b as { minX: number }).minX = 99
     expect(a.minX).toBe(1)
   })
@@ -78,7 +77,6 @@ describe('AABB', () => {
 
 describe('f32 precision helpers', () => {
   it('f32 wraps to float32', () => {
-
     expect(f32(1 / 3)).toBe(Math.fround(1 / 3))
   })
 

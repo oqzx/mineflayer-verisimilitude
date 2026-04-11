@@ -24,7 +24,7 @@ const MODELS: IMMModel[] = [
   { Q: buildQStrafe(1e-3, 3e-2, 8e-2, 1e-4) },
 ]
 
-const WEIGHTS_DEFAULT: number[] = [0.30, 0.40, 0.20, 0.10]
+const WEIGHTS_DEFAULT: number[] = [0.3, 0.4, 0.2, 0.1]
 const WEIGHTS_SNEAKING: number[] = [0.75, 0.15, 0.05, 0.05]
 const WEIGHTS_SPRINTING: number[] = [0.02, 0.18, 0.5, 0.3]
 
@@ -122,7 +122,6 @@ export class MotionPredictor {
     const dt = 0.05
 
     for (let tick = 1; tick <= maxTicks; tick++) {
-
       simState.vel = new Vec3f(
         simState.vel.x + lateralAcc.x * dt,
         simState.vel.y,

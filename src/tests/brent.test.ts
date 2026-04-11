@@ -32,7 +32,6 @@ describe('brentMinimize', () => {
   })
 
   it('PHI constant is exactly (3-sqrt(5))/2', () => {
-
     let calls = 0
     brentMinimize(
       (x) => {
@@ -49,7 +48,6 @@ describe('brentMinimize', () => {
   })
 
   it('returns best x when maxIter is reached before convergence', () => {
-
     const result = brentMinimize((x) => (x - 3.7) ** 2, 0, 10, 5, 1e-15)
 
     expect(result.x).toBeGreaterThan(3)

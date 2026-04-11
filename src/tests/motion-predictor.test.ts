@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { MotionPredictor } from '../tracking/motion-predictor'
 import type { IndexedData } from 'minecraft-data'
 import type { MinecraftWorld, MinecraftBlock } from '../types'
-import { Vec3 } from 'vec3'
+import type { Vec3 } from 'vec3'
 import { Vec3f } from '../math/vec3f'
 
 function mockMcData(): IndexedData {
@@ -12,7 +12,6 @@ function mockMcData(): IndexedData {
 function flatWorld(): MinecraftWorld {
   return {
     getBlock(pos: Vec3): MinecraftBlock | null {
-
       if (pos.y <= 0) {
         return { type: 1, name: 'stone', boundingBox: 'block', shapes: [[0, 0, 0, 1, 1, 1]] }
       }
